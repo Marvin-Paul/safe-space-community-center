@@ -37,6 +37,7 @@ website/
 │       ├── favicon.png
 │       ├── apple-touch-icon.png
 │       ├── og-image.png      # Social sharing preview
+│       ├── hero.jpg          # Hero photograph (arched frame)
 │       └── photo-1/2/3.jpg   # Section photographs
 └── README.md
 ```
@@ -66,7 +67,7 @@ The form validates in the browser and then opens the visitor's email app with a 
 
 ## Images
 
-The site includes three photographs in `assets/img/` (`photo-1.jpg`, `photo-2.jpg`, `photo-3.jpg`) placed in the About, Work and Membership sections. To replace them, keep the same file names and update the `width`/`height` attributes in `index.html` if the aspect ratio changes. All images are lazy-loaded.
+The hero photograph is `assets/img/hero.jpg`, displayed inside the arched frame and cropped with `object-fit: cover`. The site also includes three photographs in `assets/img/` (`photo-1.jpg`, `photo-2.jpg`, `photo-3.jpg`) placed in the About, Work and Membership sections. To replace any of them, keep the same file names and update the `width`/`height` attributes in `index.html` if the aspect ratio changes. Section photographs are lazy-loaded; the hero image loads eagerly at high priority.
 
 ## Logo
 
