@@ -6,19 +6,28 @@ The site is built from the organisation's profile: vision, mission, values, prog
 
 ## Preview it
 
-Open `index.html` directly in a browser, or serve the folder locally:
+Requires [Node.js](https://nodejs.org) 18 or newer. There is nothing to install.
+
+```powershell
+cd website
+npm run dev
+```
+
+Then visit <http://localhost:5173>. The server prints each request and moves to the next free port (5174, 5175, …) if 5173 is already in use. Press `Ctrl+C` to stop it.
+
+No Node? You can open `index.html` directly in a browser, or use any static file server:
 
 ```powershell
 python -m http.server 5173 --directory .
 ```
-
-Then visit <http://localhost:5173>.
 
 ## Files
 
 ```
 website/
 ├── index.html            # All page content and structure
+├── server.js             # Zero-dependency local preview server
+├── package.json          # `npm run dev` / `npm start`
 ├── assets/
 │   ├── css/styles.css    # Design system, layout and responsive rules
 │   ├── js/main.js        # Navigation, reveals, counters, accordion, form
@@ -32,7 +41,7 @@ website/
 └── README.md
 ```
 
-No build step, no framework, no dependencies. Fonts load from Google Fonts (Fraunces + Manrope) with system fallbacks.
+No build step and no framework. The dev server is a small built-in Node script, so there is nothing to install. Fonts load from Google Fonts (Fraunces + Manrope) with system fallbacks.
 
 ## Editing content
 

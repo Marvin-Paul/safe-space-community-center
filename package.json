@@ -1,0 +1,14 @@
+{
+  "name": "safe-space-community-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-page website for Safe Space Community Center (SSCC), Kireka Kamuli, Wakiso District, Uganda",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
