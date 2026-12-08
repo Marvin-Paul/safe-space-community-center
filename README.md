@@ -1,6 +1,6 @@
 # Safe Space Community Center — website
 
-A fast, accessible, single-page website for **Safe Space Community Center (SSCC)**, a community-based organisation in Kireka Kamuli, Wakiso District, Uganda.
+A fast, accessible, multi-page website for **Safe Space Community Center (SSCC)**, a community-based organisation in Kireka Kamuli, Wakiso District, Uganda.
 
 The site is built from the organisation's profile: vision, mission, values, programmes, membership, governance, financial accountability and contact details.
 
@@ -25,7 +25,14 @@ python -m http.server 5173 --directory .
 
 ```
 website/
-├── index.html            # All page content and structure
+├── index.html            # Home page and links to all sections
+├── about.html            # About, vision, mission and values
+├── work.html             # Work programmes, campaigns and impact
+├── gallery.html          # Community gallery
+├── membership.html       # Membership categories and application
+├── governance.html       # Governance and partnership information
+├── donate.html           # Support and donor enquiry
+├── contact.html          # Contact details and enquiry form
 ├── server.js             # Zero-dependency local preview server
 ├── package.json          # `npm run dev` / `npm start`
 ├── assets/

@@ -1,4 +1,4 @@
-/* Safe Space Community Center — interactions */
+﻿/* Safe Space Community Center — interactions */
 (() => {
   "use strict";
 
@@ -232,6 +232,11 @@
   const form = $("#contactForm");
   if (form) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const topic = $("#topic", form);
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    if (topic && requestedTopic && Array.from(topic.options).some((option) => option.value === requestedTopic)) {
+      topic.value = requestedTopic;
+    }
 
     const setError = (input, message) => {
       const field = input.closest(".field");
@@ -399,5 +404,28 @@
       donorForm.reset();
     });
   }
-})();
 
+  /* ---------- Community story form ---------- */
+  const storyForm = $("#storyForm");
+  if (storyForm) {
+    storyForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!storyForm.reportValidity()) return;
+
+      const data = new FormData(storyForm);
+      const body = [
+        `Name: ${data.get("name") || "Anonymous"}`,
+        `Email: ${data.get("email") || ""}`,
+        "",
+        "Story:",
+        String(data.get("story") || ""),
+        "",
+        "The storyteller understands that this submission will not be published without separate approval.",
+      ].join("\n");
+
+      window.location.href =
+        "mailto:safespacecc01@gmail.com?subject=Community%20story%20submission&body=" +
+        encodeURIComponent(body);
+    });
+  }
+})();
