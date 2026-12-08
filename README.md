@@ -30,7 +30,7 @@ website/
 ├── package.json          # `npm run dev` / `npm start`
 ├── assets/
 │   ├── css/styles.css    # Design system, layout and responsive rules
-│   ├── js/main.js        # Navigation, reveals, counters, accordion, form
+│   ├── js/main.js        # Navigation, scroll effects, counters, accordion, forms
 │   └── img/
 │       ├── logo.png          # Full logo (footer, social card)
 │       ├── logo-mark.png     # Shield mark (header)
@@ -75,7 +75,7 @@ The organisation's logo lives in `assets/img/`. `logo-mark.png` is the shield-on
 
 ## Design notes
 
-The site uses a warm, editorial visual identity: forest green `#0E3B32`, sand `#F6F1E7`, cream `#FCFAF5`, clay `#B4552F` and gold `#DDA84A`. Typography pairs Fraunces (display) with Manrope (body). The hero and section illustrations are inline SVG so they stay sharp at any size and add no download weight.
+The site uses a warm, editorial visual identity: forest green `#0E3B32`, sand `#F6F1E7`, cream `#FCFAF5`, clay `#B4552F` and gold `#DDA84A`. Typography pairs Fraunces (display) with Manrope (body). The section illustrations are inline SVG so they stay sharp at any size and add no download weight; the hero uses an optimised photograph.
 
 Content was trimmed to keep sections scannable: short ledes, compact lists, and accordion-gated detail in governance.
 
@@ -84,7 +84,7 @@ Content was trimmed to keep sections scannable: short ledes, compact lists, and 
 - Semantic landmarks, one `h1`, labelled form fields and a skip link
 - Visible focus states and `prefers-reduced-motion` support
 - Responsive from 360px to wide desktop
-- Lightweight assets: the hero artwork is inline SVG and the logo files are optimised
+- Lightweight assets: the hero photograph is compressed and the logo files are optimised
 - Works without JavaScript: content stays visible and the accordion opens by default
 
 ## Content source

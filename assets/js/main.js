@@ -1,4 +1,4 @@
-/* Safe Space Community Center —— interactions */
+/* Safe Space Community Center — interactions */
 (() => {
   "use strict";
 
@@ -186,9 +186,9 @@
     const setHeight = (item) => {
       const panel = $(".acc-panel", item);
       if (!panel) return;
-      panel.style.maxHeight = item.classList.contains("is-open")
-        ? panel.scrollHeight + "px"
-        : "0px";
+      const open = item.classList.contains("is-open");
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+      panel.setAttribute("aria-hidden", String(!open));
     };
 
     items.forEach((item) => {
@@ -218,8 +218,8 @@
       initial.classList.add("is-open");
       const trigger = $(".acc-trigger", initial);
       if (trigger) trigger.setAttribute("aria-expanded", "true");
-      window.requestAnimationFrame(() => setHeight(initial));
     }
+    window.requestAnimationFrame(() => items.forEach(setHeight));
 
     let resizeTimer;
     window.addEventListener("resize", () => {
@@ -228,7 +228,8 @@
     });
   }
 
-  /* ---------- Contact form ---------- */  const form = $("#contactForm");
+  /* ---------- Contact form ---------- */
+  const form = $("#contactForm");
   if (form) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -250,8 +251,12 @@
       if (slot) slot.textContent = "";
     };
 
-    $$("input, textarea", form).forEach((input) => {
-      input.addEventListener("input", () => clearError(input));
+    $$("input, textarea, select", form).forEach((input) => {
+      input.addEventListener("input", () => {
+        clearError(input);
+        const success = $(".form-success", form);
+        if (success) success.hidden = true;
+      });
     });
 
     form.addEventListener("submit", (event) => {
@@ -285,11 +290,11 @@
       }
 
       const data = new FormData(form);
-      const subject = `Website enquiry —— ${data.get("topic") || "General"}`;
+      const subject = `Website enquiry — ${data.get("topic") || "General"}`;
       const body = [
         `Name: ${data.get("name") || ""}`,
         `Email: ${data.get("email") || ""}`,
-        `Phone: ${data.get("phone") || "——"}`,
+        `Phone: ${data.get("phone") || "Not provided"}`,
         `Topic: ${data.get("topic") || ""}`,
         "",
         String(data.get("message") || ""),
@@ -310,6 +315,21 @@
   const donorForm = $("#donorForm");
   if (donorForm) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    $$("input, textarea, select", donorForm).forEach((input) => {
+      input.addEventListener("input", () => {
+        const field = input.closest(".field");
+        if (field) {
+          field.classList.remove("has-error");
+          const slot = field.querySelector(".error");
+          if (slot) slot.textContent = "";
+        }
+        input.removeAttribute("aria-invalid");
+        const success = $(".form-success", donorForm);
+        if (success) success.hidden = true;
+      });
+    });
+
     donorForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const name = $("#donor-name", donorForm);
